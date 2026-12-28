@@ -28,10 +28,10 @@ size = Vector3(6.8, 0.4, 25)
 background_mode = 1
 background_color = Color(0.98, 0.62, 0.38, 1)
 ambient_light_color = Color(1, 0.85, 0.7, 1)
-ambient_light_energy = 0.7
+ambient_light_energy = 0.45
 fog_enabled = true
 fog_light_color = Color(0.98, 0.7, 0.5, 1)
-fog_density = 0.0006
+fog_density = 0.00012
 
 [node name="Main" type="Node3D"]
 script = ExtResource("2")

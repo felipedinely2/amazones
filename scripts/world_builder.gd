@@ -26,7 +26,7 @@ func _criar_agua() -> void:
 	plano.size = Vector2(700, 7000)
 	agua.mesh = plano
 	agua.position = Vector3(0, 0, -2700)
-	agua.material_override = _material(Color(0.13, 0.32, 0.38, 0.92))
+	agua.material_override = _material(Color(0.05, 0.28, 0.34, 1.0))
 	add_child(agua)
 
 func _criar_margens() -> void:
@@ -37,7 +37,7 @@ func _criar_margens() -> void:
 		caixa.size = Vector3(420, 14, 7000)
 		margem.mesh = caixa
 		margem.position = Vector3(lado * 340, 3, -2700)
-		margem.material_override = _material(Color(0.16, 0.38, 0.18))
+		margem.material_override = _material(Color(0.08, 0.30, 0.12))
 		add_child(margem)
 
 		var corpo := StaticBody3D.new()
@@ -64,7 +64,7 @@ func _criar_margens() -> void:
 			lado * rng.randf_range(150.0, 520.0),
 			10.0 + cone.height * 0.5,
 			rng.randf_range(-6100.0, 500.0))
-		arvore.material_override = _material(Color(0.10, 0.32, 0.14))
+		arvore.material_override = _material(Color(0.05, 0.26, 0.09))
 		add_child(arvore)
 
 func _criar_portos() -> void:
