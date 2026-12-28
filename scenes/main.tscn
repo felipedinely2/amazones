@@ -1,13 +1,28 @@
-[gd_scene load_steps=6 format=3 uid="uid://barcoamazonesmain"]
+[gd_scene load_steps=10 format=3 uid="uid://barcoamazonesmain"]
 
 [ext_resource type="Script" path="res://scripts/boat_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world_builder.gd" id="2"]
 
 [sub_resource type="BoxShape3D" id="hull_shape"]
-size = Vector3(6, 3, 28)
+size = Vector3(7, 3.5, 30)
+
+[sub_resource type="StandardMaterial3D" id="mat_casco"]
+albedo_color = Color(0.08, 0.45, 0.28, 1)
 
 [sub_resource type="BoxMesh" id="hull_mesh"]
-size = Vector3(6, 3, 28)
+material = SubResource("mat_casco")
+size = Vector3(7, 3.5, 30)
+
+[sub_resource type="StandardMaterial3D" id="mat_conves"]
+albedo_color = Color(0.96, 0.94, 0.88, 1)
+
+[sub_resource type="BoxMesh" id="deck_mesh"]
+material = SubResource("mat_conves")
+size = Vector3(6.4, 2.6, 24)
+
+[sub_resource type="BoxMesh" id="top_mesh"]
+material = SubResource("mat_casco")
+size = Vector3(6.8, 0.4, 25)
 
 [sub_resource type="Environment" id="ambiente"]
 background_mode = 1
@@ -39,6 +54,19 @@ shape = SubResource("hull_shape")
 [node name="Casco" type="MeshInstance3D" parent="Barco"]
 mesh = SubResource("hull_mesh")
 
+[node name="Conves" type="MeshInstance3D" parent="Barco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+mesh = SubResource("deck_mesh")
+
+[node name="ConvesSuperior" type="MeshInstance3D" parent="Barco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+mesh = SubResource("deck_mesh")
+
+[node name="Toldo" type="MeshInstance3D" parent="Barco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.6, 0)
+mesh = SubResource("top_mesh")
+
 [node name="CameraExterna" type="Camera3D" parent="Barco"]
-transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0, 14, 42)
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0, 16, 48)
+current = true
 far = 3000.0
