@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://barcoamazonesmain"]
+[gd_scene load_steps=11 format=3 uid="uid://barcoamazonesmain"]
 
 [ext_resource type="Script" path="res://scripts/boat_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world_builder.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="3"]
 
 [sub_resource type="BoxShape3D" id="hull_shape"]
 size = Vector3(7, 3.5, 30)
@@ -44,7 +45,7 @@ shadow_enabled = true
 [node name="Ambiente" type="WorldEnvironment" parent="."]
 environment = SubResource("ambiente")
 
-[node name="Barco" type="RigidBody3D" parent="."]
+[node name="Barco" type="RigidBody3D" parent="." groups=["barco"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 60)
 script = ExtResource("1")
 
@@ -70,3 +71,22 @@ mesh = SubResource("top_mesh")
 transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0, 16, 48)
 current = true
 far = 3000.0
+
+[node name="CameraComando" type="Camera3D" parent="Barco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.6, -8)
+far = 3000.0
+
+[node name="CameraConves" type="Camera3D" parent="Barco"]
+transform = Transform3D(1, 0, 0, 0, 0.98, 0.2, 0, -0.2, 0.98, 0, 5.2, 10)
+far = 3000.0
+
+[node name="CameraProa" type="Camera3D" parent="Barco"]
+transform = Transform3D(1, 0, 0, 0, 0.99, 0.1, 0, -0.1, 0.99, 0, 4.5, -14)
+far = 3000.0
+
+[node name="CameraAerea" type="Camera3D" parent="Barco"]
+transform = Transform3D(1, 0, 0, 0, 0.45, 0.89, 0, -0.89, 0.45, 0, 90, 70)
+far = 4000.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("3")

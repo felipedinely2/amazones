@@ -14,6 +14,7 @@ func _ready() -> void:
 	_criar_agua()
 	_criar_margens()
 	_criar_portos()
+	_criar_obstaculos()
 
 func _material(cor: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -83,3 +84,42 @@ func _criar_portos() -> void:
 		pier.position = Vector3(105, 2, porto["z"])
 		pier.material_override = _material(Color(0.45, 0.34, 0.22))
 		add_child(pier)
+
+func _criar_obstaculos() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 987654
+	# Troncos boiando no canal
+	for i in 60:
+		var tronco := MeshInstance3D.new()
+		var cilindro := CylinderMesh.new()
+		cilindro.top_radius = 0.7
+		cilindro.bottom_radius = 0.7
+		cilindro.height = rng.randf_range(6.0, 12.0)
+		tronco.mesh = cilindro
+		tronco.rotation = Vector3(PI / 2.0, rng.randf_range(0.0, TAU), 0)
+		tronco.position = Vector3(rng.randf_range(-95.0, 95.0), 0.2, rng.randf_range(-5600.0, -150.0))
+		tronco.material_override = _material(Color(0.32, 0.22, 0.13))
+		add_child(tronco)
+	# Boias de sinalização
+	for i in 28:
+		var boia := MeshInstance3D.new()
+		var esfera := SphereMesh.new()
+		esfera.radius = 1.4
+		esfera.height = 2.8
+		boia.mesh = esfera
+		var lado := -1.0 if i % 2 == 0 else 1.0
+		boia.position = Vector3(lado * 85.0, 0.6, -200.0 - i * 200.0)
+		boia.material_override = _material(Color(0.85, 0.2, 0.12) if lado < 0 else Color(0.1, 0.6, 0.25))
+		add_child(boia)
+	# Canoas e barcos parados perto das margens
+	for i in 24:
+		var canoa := MeshInstance3D.new()
+		var caixa := BoxMesh.new()
+		caixa.size = Vector3(2.2, 1.0, 9.0)
+		canoa.mesh = caixa
+		var lado := -1.0 if i % 2 == 0 else 1.0
+		canoa.position = Vector3(lado * rng.randf_range(105.0, 125.0), 0.5, rng.randf_range(-5600.0, -100.0))
+		canoa.rotation.y = rng.randf_range(-0.4, 0.4)
+		canoa.material_override = _material(Color(0.4, 0.28, 0.16))
+		add_child(canoa)
+
