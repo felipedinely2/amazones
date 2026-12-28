@@ -15,6 +15,9 @@ func _ready() -> void:
 	_criar_margens()
 	_criar_portos()
 	_criar_obstaculos()
+	var barco := get_tree().get_first_node_in_group("barco")
+	if barco:
+		_criar_redes(barco)
 
 func _material(cor: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -123,3 +126,24 @@ func _criar_obstaculos() -> void:
 		canoa.material_override = _material(Color(0.4, 0.28, 0.16))
 		add_child(canoa)
 
+func _criar_redes(barco: Node3D) -> void:
+	# Redes coloridas nos conveses — a marca do barco regional
+	var cores := [Color(0.9, 0.25, 0.2), Color(0.15, 0.45, 0.9), Color(0.95, 0.75, 0.15),
+		Color(0.2, 0.75, 0.35), Color(0.85, 0.4, 0.8), Color(0.95, 0.5, 0.15)]
+	for conves in [3.4, 6.4]:
+		for i in 8:
+			var rede := MeshInstance3D.new()
+			var caixa := BoxMesh.new()
+			caixa.size = Vector3(1.1, 0.25, 3.2)
+			rede.mesh = caixa
+			var lado := -1.0 if i % 2 == 0 else 1.0
+			rede.position = Vector3(lado * 2.2, conves, -9.0 + float(i / 2) * 5.5)
+			rede.rotation.z = lado * 0.18
+			rede.material_override = _material(cores[i % cores.size()])
+			barco.add_child(rede)
+	var nome := Label3D.new()
+	nome.text = "AMAZONÊS"
+	nome.font_size = 96
+	nome.position = Vector3(0, 2.2, -15.4)
+	nome.rotation.y = PI
+	barco.add_child(nome)
